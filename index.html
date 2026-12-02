@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Family Showcase — Light &amp; Normal Weights</title>
+
+  <!-- Google Fonts: 24 curated fonts across Sans, Geometric, Humanist, Serif & Monospace (300 Light & 400 Normal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bitter:wght@300;400&family=Cormorant+Garamond:wght@300;400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&family=Figtree:wght@300;400&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400&family=JetBrains+Mono:wght@300;400&family=Karla:wght@300;400&family=Lato:wght@300;400&family=Manrope:wght@300;400&family=Merriweather:wght@300;400&family=Montserrat:wght@300;400&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400&family=Open+Sans:wght@300;400&family=Outfit:wght@300;400&family=Plus+Jakarta+Sans:wght@300;400&family=Poppins:wght@300;400&family=Quicksand:wght@300;400&family=Raleway:wght@300;400&family=Rubik:wght@300;400&family=Sora:wght@300;400&family=Source+Sans+3:wght@300;400&family=Space+Grotesk:wght@300;400&family=Spectral:wght@300;400&family=Urbanist:wght@300;400&family=Work+Sans:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --page-bg: #ffffff;
+      --section-bg: #eef2f7;
+      --card-bg: #ffffff;
+      --card-featured-bg: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--page-bg);
+      color: var(--text-primary);
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Sticky Navigator for Easy Client Comparison */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 24px;
+    }
+
+    .top-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-bar-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .top-bar-title span {
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-left: 6px;
+    }
+
+    .weight-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .weight-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .weight-btn.active {
+      background: var(--text-primary);
+      color: #fff;
+      border-color: var(--text-primary);
+    }
+
+    .font-nav {
+      max-width: 1180px;
+      margin: 10px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .font-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .font-nav a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Repeated Section Wrapper */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding: 40px 20px 80px;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    /* Identical Section Design with Background Color */
+    .showcase-section {
+      background-color: var(--section-bg);
+      border-radius: 24px;
+      padding: 64px 48px;
+      border: 1px solid #e2e8f0;
+      scroll-margin-top: 110px;
+    }
+
+    .section-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #d5dee9;
+    }
+
+    .font-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .font-badge .num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 400;
+    }
+
+    .font-note {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    /* Section Header: Title + Paragraph */
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
+    .section-eyebrow {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .section-paragraph {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid #dbe3ee;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pricing-card.featured {
+      background: var(--card-featured-bg);
+      border-color: var(--card-featured-bg);
+      color: #f8fafc;
+    }
+
+    .plan-name {
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .plan-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .pricing-card.featured .plan-desc {
+      color: #cbd5e1;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .price-amount {
+      font-size: 40px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .price-period {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    .pricing-card.featured .price-period {
+      color: #94a3b8;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+
+    .pricing-card.featured .plan-features {
+      color: #e2e8f0;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .pricing-card.featured .plan-features li::before {
+      color: #60a5fa;
+    }
+
+    .plan-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .plan-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .pricing-card.featured .plan-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .pricing-card.featured .plan-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Weight Preview Mode Overrides */
+    body.mode-all-normal .section-title,
+    body.mode-all-normal .section-paragraph,
+    body.mode-all-normal .plan-desc,
+    body.mode-all-normal .price-amount,
+    body.mode-all-normal .price-period,
+    body.mode-all-normal .plan-features {
+      font-weight: 400;
+    }
+
+    body.mode-all-light .section-eyebrow,
+    body.mode-all-light .plan-name,
+    body.mode-all-light .plan-btn {
+      font-weight: 300;
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .showcase-section {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Bar for Quick Navigation & Weight Preview -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-title">
+        Font Family Selection <span>(24 Light &amp; Normal Options — Multiple Styles)</span>
+      </div>
+      <div class="weight-controls">
+        <button class="weight-btn active" data-mode="mixed" type="button">
+          Light (300) + Normal (400)
+        </button>
+        <button class="weight-btn" data-mode="light" type="button">
+          All Light (300)
+        </button>
+        <button class="weight-btn" data-mode="normal" type="button">
+          All Normal (400)
+        </button>
+      </div>
+    </div>
+    <nav class="font-nav" id="fontNav" aria-label="Font sections"></nav>
+  </header>
+
+  <!-- Repeated Sections Container -->
+  <main class="sections-stack" id="sectionsContainer"></main>
+
+  <script>
+    const fontOptions = [
+      // Modern & UI Sans-Serif
+      {
+        id: "inter",
+        name: "Inter",
+        category: "Modern UI Sans",
+        fallback: "sans-serif",
+        note: "Clean, neutral & modern UI standard"
+      },
+      {
+        id: "plus-jakarta-sans",
+        name: "Plus Jakarta Sans",
+        category: "Modern UI Sans",
+        fallback: "sans-serif",
+        note: "Contemporary geometric, refined & friendly"
+      },
+      {
+        id: "figtree",
+        name: "Figtree",
+        category: "Modern UI Sans",
+        fallback: "sans-serif",
+        note: "Crisp, approachable & clean SaaS aesthetic"
+      },
+      {
+        id: "dm-sans",
+        name: "DM Sans",
+        category: "Minimal Sans",
+        fallback: "sans-serif",
+        note: "Minimalist, crisp low-contrast proportions"
+      },
+      {
+        id: "manrope",
+        name: "Manrope",
+        category: "Neo-Grotesque",
+        fallback: "sans-serif",
+        note: "Modern neo-grotesque, airy light weight"
+      },
+      {
+        id: "work-sans",
+        name: "Work Sans",
+        category: "Grotesque Sans",
+        fallback: "sans-serif",
+        note: "Optimized for screen readability"
+      },
+
+      // Geometric & Tech Sans
+      {
+        id: "poppins",
+        name: "Poppins",
+        category: "Geometric Sans",
+        fallback: "sans-serif",
+        note: "Smooth geometric curves, balanced rhythm"
+      },
+      {
+        id: "outfit",
+        name: "Outfit",
+        category: "Geometric Sans",
+        fallback: "sans-serif",
+        note: "Sleek, sharp geometric aesthetic"
+      },
+      {
+        id: "urbanist",
+        name: "Urbanist",
+        category: "Geometric Sans",
+        fallback: "sans-serif",
+        note: "Ultra-clean, airy low-contrast geometric"
+      },
+      {
+        id: "montserrat",
+        name: "Montserrat",
+        category: "Geometric Sans",
+        fallback: "sans-serif",
+        note: "Wide editorial geometric, classic feel"
+      },
+      {
+        id: "space-grotesk",
+        name: "Space Grotesk",
+        category: "Tech / Display Sans",
+        fallback: "sans-serif",
+        note: "Distinctive modern tech & startup character"
+      },
+      {
+        id: "sora",
+        name: "Sora",
+        category: "Tech / Futuristic Sans",
+        fallback: "sans-serif",
+        note: "Clean futuristic proportions, great in light"
+      },
+
+      // Soft, Rounded & Humanist Sans
+      {
+        id: "nunito-sans",
+        name: "Nunito Sans",
+        category: "Soft / Humanist",
+        fallback: "sans-serif",
+        note: "Soft, approachable & easy to scan"
+      },
+      {
+        id: "quicksand",
+        name: "Quicksand",
+        category: "Rounded Sans",
+        fallback: "sans-serif",
+        note: "Friendly rounded terminals, very light feel"
+      },
+      {
+        id: "rubik",
+        name: "Rubik",
+        category: "Rounded Geometric",
+        fallback: "sans-serif",
+        note: "Subtly rounded corners, modern & warm"
+      },
+      {
+        id: "raleway",
+        name: "Raleway",
+        category: "Elegant Sans",
+        fallback: "sans-serif",
+        note: "Elegant, slim & sophisticated light cut"
+      },
+      {
+        id: "source-sans-3",
+        name: "Source Sans 3",
+        category: "Humanist Sans",
+        fallback: "sans-serif",
+        note: "Warm humanist, effortless long-form reading"
+      },
+      {
+        id: "lato",
+        name: "Lato",
+        category: "Humanist Sans",
+        fallback: "sans-serif",
+        note: "Balanced, clean & subtly warm"
+      },
+      {
+        id: "open-sans",
+        name: "Open Sans",
+        category: "Humanist Sans",
+        fallback: "sans-serif",
+        note: "Classic, open & universally legible"
+      },
+
+      // Serif (Editorial, Classic & Luxury)
+      {
+        id: "cormorant-garamond",
+        name: "Cormorant Garamond",
+        category: "Luxury Serif",
+        fallback: "serif",
+        note: "Refined, high-contrast editorial & luxury feel"
+      },
+      {
+        id: "newsreader",
+        name: "Newsreader",
+        category: "Editorial Serif",
+        fallback: "serif",
+        note: "Crisp modern magazine & publishing serif"
+      },
+      {
+        id: "spectral",
+        name: "Spectral",
+        category: "Editorial Serif",
+        fallback: "serif",
+        note: "Clean, balanced screen-first serif"
+      },
+      {
+        id: "merriweather",
+        name: "Merriweather",
+        category: "Classic Serif",
+        fallback: "serif",
+        note: "Warm, sturdy & highly readable serif"
+      },
+
+      // Monospace (Technical / Developer)
+      {
+        id: "ibm-plex-mono",
+        name: "IBM Plex Mono",
+        category: "Monospace",
+        fallback: "monospace",
+        note: "Crisp technical & engineering precision"
+      }
+    ];
+
+    const container = document.getElementById("sectionsContainer");
+    const nav = document.getElementById("fontNav");
+
+    fontOptions.forEach((font, index) => {
+      const num = String(index + 1).padStart(2, "0");
+
+      // Add quick-jump nav link
+      const link = document.createElement("a");
+      link.href = `#font-${font.id}`;
+      link.textContent = `${num}. ${font.name}`;
+      nav.appendChild(link);
+
+      // Clone-like identical section markup with unique fontFamily
+      const section = document.createElement("section");
+      section.className = "showcase-section";
+      section.id = `font-${font.id}`;
+      section.style.fontFamily = `'${font.name}', ${font.fallback}`;
+
+      section.innerHTML = `
+        <div class="section-meta">
+          <div class="font-badge">
+            <span class="num">${num}</span>
+            <span>Font Family: <strong>${font.name}</strong></span>
+            <span style="color: #64748b;">(${font.category})</span>
+          </div>
+          <div class="font-note">${font.note} • Weights: 300 Light &amp; 400 Normal</div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-eyebrow">Simple, Transparent Pricing</div>
+          <h2 class="section-title">
+            Flexible plans built for modern teams and growing businesses
+          </h2>
+          <p class="section-paragraph">
+            Choose the plan that fits your current stage and scale effortlessly as your
+            projects expand. Every package includes reliable cloud hosting, priority
+            onboarding, and clean design tools crafted to keep your workflow fast and
+            distraction-free.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div>
+              <h3 class="plan-name">Starter</h3>
+              <p class="plan-desc">
+                Ideal for freelancers and small personal projects getting started.
+              </p>
+              <div class="plan-price">
+                <span class="price-amount">$19</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <ul class="plan-features">
+                <li>Up to 3 active projects</li>
+                <li>10 GB cloud storage</li>
+                <li>Standard email support</li>
+                <li>Basic analytics dashboard</li>
+              </ul>
+            </div>
+            <a href="#font-${font.id}" class="plan-btn">Get Started</a>
+          </article>
+
+          <article class="pricing-card featured">
+            <div>
+              <h3 class="plan-name">Professional</h3>
+              <p class="plan-desc">
+                Designed for growing teams that need speed, collaboration, and control.
+              </p>
+              <div class="plan-price">
+                <span class="price-amount">$49</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <ul class="plan-features">
+                <li>Unlimited active projects</li>
+                <li>100 GB cloud storage</li>
+                <li>Priority 24/7 support</li>
+                <li>Advanced team permissions</li>
+              </ul>
+            </div>
+            <a href="#font-${font.id}" class="plan-btn">Start Free Trial</a>
+          </article>
+
+          <article class="pricing-card">
+            <div>
+              <h3 class="plan-name">Enterprise</h3>
+              <p class="plan-desc">
+                Tailored infrastructure and dedicated support for large organizations.
+              </p>
+              <div class="plan-price">
+                <span class="price-amount">$129</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <ul class="plan-features">
+                <li>Custom workspace limits</li>
+                <li>Unlimited cloud storage</li>
+                <li>Dedicated account manager</li>
+                <li>Custom SLA &amp; security audit</li>
+              </ul>
+            </div>
+            <a href="#font-${font.id}" class="plan-btn">Contact Sales</a>
+          </article>
+        </div>
+      `;
+
+      container.appendChild(section);
+    });
+
+    // Weight preview toggle
+    const weightButtons = document.querySelectorAll(".weight-btn");
+    weightButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        weightButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        document.body.classList.remove("mode-all-light", "mode-all-normal");
+        const mode = btn.dataset.mode;
+        if (mode === "light") document.body.classList.add("mode-all-light");
+        if (mode === "normal") document.body.classList.add("mode-all-normal");
+      });
+    });
+  </script>
+</body>
+</html>
+
